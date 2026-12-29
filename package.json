@@ -1,6 +1,6 @@
 {
   "name": "wrivy-pdf-cli",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Local command-line tool for reading and editing PDF files, with JSON output for scripts and agents",
   "keywords": [
     "pdf",
@@ -40,7 +40,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "wrivy-pdf-engine": "2.0.1"
+    "wrivy-pdf-engine": "^2.0.1"
   },
   "wrivySdk": {
     "repository": "https://github.com/wrivy/wrivy-pdf-engine",

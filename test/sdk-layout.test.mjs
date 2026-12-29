@@ -19,10 +19,14 @@ function call(root,args,input) {
   return r.stdout.trimEnd().split("\n").map(line=>JSON.parse(line));
 }
 const compact=s=>s.replace(/\s/gu,"");
-test("version identifies the packaged CLI and actual pinned SDK",async()=>{
+test("version identifies the packaged CLI and actual installed SDK",async()=>{
   const pkg=JSON.parse(await readFile(new URL("../package.json",import.meta.url)));
   const sdk=require("wrivy-pdf-engine/package.json");
-  assert.equal(pkg.dependencies["wrivy-pdf-engine"],sdk.version);
+  const range=pkg.dependencies["wrivy-pdf-engine"];
+  assert.match(range,/^\^\d+\.\d+\.\d+$/u);
+  const [min,got]=[range.slice(1),sdk.version].map(v=>v.split(".").map(Number));
+  assert.equal(got[0],min[0]);
+  assert.ok(got[1]>min[1]||(got[1]===min[1]&&got[2]>=min[2]),`${sdk.version} does not satisfy ${range}`);
   const [{result}]=call(tmpdir(),["version"]);
   assert.deepEqual(result,{version:pkg.version,sdk:sdk.version,revision:pkg.wrivySdk.revision});
   assert.match(result.revision,/^[0-9a-f]{40}$/);
