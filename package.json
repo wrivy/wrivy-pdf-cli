@@ -1,0 +1,50 @@
+{
+  "name": "wrivy-pdf-cli",
+  "version": "0.2.2",
+  "description": "Local command-line tool for reading and editing PDF files, with JSON output for scripts and agents",
+  "keywords": [
+    "pdf",
+    "cli",
+    "pdf-editor",
+    "pdf-text",
+    "redaction",
+    "forms",
+    "agent",
+    "json"
+  ],
+  "homepage": "https://wrivy.com/en/cli",
+  "bugs": {
+    "url": "https://github.com/wrivy/wrivy-pdf-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wrivy/wrivy-pdf-cli.git"
+  },
+  "license": "MIT",
+  "author": "Wrivy",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "bin": {
+    "wrivy-pdf-cli": "bin/wrivy-pdf-cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "wrivy-pdf-engine": "2.0.1"
+  },
+  "wrivySdk": {
+    "repository": "https://github.com/wrivy/wrivy-pdf-engine",
+    "tag": "v2.0.1",
+    "revision": "3180fd78711d64bac883f10ec00fc93e45256c5c"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version":1,"id":"revise-example","input":"example.pdf",
+  "steps":[
+    {"op":"replace","from":"Wrivy","to":"Agent","expected":1},
+    {"op":"note","page":0,"x":50,"y":120,"text":"Reviewed"},
+    {"op":"assertMatches","text":"Agent","count":1}
+  ],
+  "output":{"kind":"pdf","path":"revised.pdf"}
+}

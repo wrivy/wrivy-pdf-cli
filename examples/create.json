@@ -1,0 +1,10 @@
+{
+  "version":1,"id":"create-example","create":{"pages":2},
+  "steps":[
+    {"op":"insertText","page":0,"x":72,"y":96,"width":420,"text":"Wrivy PDF example"},
+    {"op":"assertMatches","text":"example","count":1},
+    {"op":"metadata","values":{"title":"Wrivy PDF Example"}},
+    {"op":"info"}
+  ],
+  "output":{"kind":"pdf","path":"example.pdf"}
+}
